@@ -1,0 +1,54 @@
+# documentation: https://github.com/Raktim94/nodedr-restaurant-pos#readme
+# slogan: Open-source, offline-first restaurant POS, kitchen display and QR table ordering.
+# category: productivity
+# tags: restaurant,pos,kitchen-display,qr-ordering,inventory,postgresql
+# logo: svgs/orderrestro.svg
+# port: 3000
+
+services:
+  orderrestro:
+    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-web:1.48.0'
+    environment:
+      - SERVICE_FQDN_ORDERRESTRO_3000
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.48.0'
+    environment:
+      - 'DATABASE_URL=postgresql://nodedr:${SERVICE_PASSWORD_POSTGRES}@db:5432/nodedr_restaurant'
+      - JWT_EXPIRES_IN=12h
+      - PORT=4000
+      - 'CORS_ORIGIN=${SERVICE_FQDN_ORDERRESTRO}'
+      - COOKIE_SECURE=true
+      - UPLOADS_DIR=/data/uploads
+    volumes:
+      - 'orderrestro-uploads:/data/uploads'
+      - 'orderrestro-state:/data/state'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: 'postgres:16-alpine'
+    environment:
+      - POSTGRES_USER=nodedr
+      - 'POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}'
+      - POSTGRES_DB=nodedr_restaurant
+    volumes:
+      - 'orderrestro-pg:/var/lib/postgresql/data'
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodedr -d nodedr_restaurant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  orderrestro-uploads:
+  orderrestro-state:
+  orderrestro-pg:
