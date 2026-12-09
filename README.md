@@ -7,6 +7,7 @@ Community app-store packages for [OrderRestro](https://github.com/Raktim94/noded
 | **Runtipi** | Settings > App stores > add `https://github.com/Raktim94/orderrestro-app-stores` | Community store (live) |
 | **Umbrel** | App Store > Community App Stores > add `https://github.com/Raktim94/orderrestro-app-stores` | Community store (live) |
 | **Portainer** | Settings > App Templates > URL `https://raw.githubusercontent.com/Raktim94/orderrestro-app-stores/main/portainer/templates.json` | Live; also submitted as a source to [Lissy93/portainer-templates#191](https://github.com/Lissy93/portainer-templates/pull/191) |
+| **CapRover** | Apps > One-Click Apps > Third party repositories > add `https://raktim94.github.io/one-click-apps` (source: [Raktim94/one-click-apps](https://github.com/Raktim94/one-click-apps)) | Live; not tested on a real CapRover yet. The official store needs 1k+ stars |
 | **Dokploy** | Template `orderrestro` once merged | [Dokploy/templates#1523](https://github.com/Dokploy/templates/pull/1523) open |
 | **Coolify** | `coolify/orderrestro.yaml` is ready; Coolify only accepts new templates from projects with 1,000+ GitHub stars | Waiting for the star threshold |
 | CasaOS / ZimaOS | Official store PR (separate) | Open on IceWhaleTech/CasaOS-AppStore |
@@ -14,7 +15,7 @@ Community app-store packages for [OrderRestro](https://github.com/Raktim94/noded
 
 ## Not packaged, and why
 
-- **CapRover** and **Cosmos Cloud**: the web image has its backend address (`http://backend:4000`) baked in at build time. Both platforms rename services/containers (`srv-captain--<app>`, `<name>-backend`), so `backend` does not resolve and the stack can't be wired up without changing the image.
+- **Cosmos Cloud** and **Easypanel**: they rename services (`<name>-backend`, `<project>_backend`), so the web image's default `http://backend:4000` does not resolve. Since 1.48.1 the web image accepts `BACKEND_URL` at runtime, which makes both possible; neither is packaged yet because they can only be tested on a real instance.
 - **Unraid**: Community Applications templates describe one container; OrderRestro needs three (web, backend, PostgreSQL).
 
 ## What every package leaves out
