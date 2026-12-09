@@ -15,7 +15,7 @@ description: >-
 
   After installing, open the app and go to /signup. A one-time setup token is required: read it from the backend container logs or from the state/setup-token file in the app data folder. Sign-up closes once an owner exists.
 developer: Raktim Ranjit
-website: https://orderrestro.nodedr.com/
+website: https://raktimranjit.com/
 submitter: Raktim94
 submission: https://github.com/Raktim94/orderrestro-app-stores
 repo: https://github.com/Raktim94/orderrestro

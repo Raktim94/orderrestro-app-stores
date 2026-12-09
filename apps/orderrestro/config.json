@@ -13,7 +13,7 @@
   "description": "Free, open-source restaurant management: point of sale, live kitchen display, table and QR ordering, reservations, inventory, customer loyalty and billing. Runs on your own hardware.",
   "author": "Raktim Ranjit",
   "source": "https://github.com/Raktim94/orderrestro",
-  "website": "https://orderrestro.nodedr.com/",
+  "website": "https://raktimranjit.com/",
   "form_fields": [
     {
       "type": "random",
