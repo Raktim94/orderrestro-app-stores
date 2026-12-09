@@ -10,7 +10,7 @@ Community app-store packages for [OrderRestro](https://github.com/Raktim94/noded
 | **Dokploy** | Template `orderrestro` once merged | [Dokploy/templates#1523](https://github.com/Dokploy/templates/pull/1523) open |
 | **Coolify** | `coolify/orderrestro.yaml` is ready; Coolify only accepts new templates from projects with 1,000+ GitHub stars | Waiting for the star threshold |
 | CasaOS / ZimaOS | Official store PR (separate) | Open on IceWhaleTech/CasaOS-AppStore |
-| TrueNAS | [truenas/apps#6857](https://github.com/truenas/apps/pull/6857) | Open |
+| TrueNAS | Community train, app `orderrestro` ([truenas/apps#6857](https://github.com/truenas/apps/pull/6857)) | Merged |
 
 ## Not packaged, and why
 
