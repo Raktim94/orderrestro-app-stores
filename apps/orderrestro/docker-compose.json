@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json",
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "orderrestro-db",
+      "image": "postgres:16-alpine",
+      "environment": [
+        { "key": "POSTGRES_USER", "value": "nodedr" },
+        { "key": "POSTGRES_PASSWORD", "value": "${ORDERRESTRO_DB_PASSWORD}" },
+        { "key": "POSTGRES_DB", "value": "nodedr_restaurant" }
+      ],
+      "volumes": [
+        { "hostPath": "${APP_DATA_DIR}/data/postgres", "containerPath": "/var/lib/postgresql/data" }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U nodedr -d nodedr_restaurant",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 10
+      }
+    },
+    {
+      "name": "backend",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.48.0",
+      "environment": [
+        { "key": "DATABASE_URL", "value": "postgresql://nodedr:${ORDERRESTRO_DB_PASSWORD}@orderrestro-db:5432/nodedr_restaurant" },
+        { "key": "JWT_EXPIRES_IN", "value": "12h" },
+        { "key": "PORT", "value": "4000" },
+        { "key": "CORS_ORIGIN", "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}" },
+        { "key": "COOKIE_SECURE", "value": "false" },
+        { "key": "UPLOADS_DIR", "value": "/data/uploads" }
+      ],
+      "dependsOn": {
+        "orderrestro-db": { "condition": "service_healthy" }
+      },
+      "volumes": [
+        { "hostPath": "${APP_DATA_DIR}/data/uploads", "containerPath": "/data/uploads" },
+        { "hostPath": "${APP_DATA_DIR}/data/state", "containerPath": "/data/state" }
+      ]
+    },
+    {
+      "name": "orderrestro",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.48.0",
+      "isMain": true,
+      "internalPort": 3000,
+      "dependsOn": ["backend"]
+    }
+  ]
+}

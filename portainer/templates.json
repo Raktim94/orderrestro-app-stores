@@ -1,0 +1,36 @@
+{
+  "version": "3",
+  "templates": [
+    {
+      "type": 3,
+      "title": "Nodedr OrderRestro",
+      "description": "Offline-first restaurant POS, kitchen display, tables and reservations. After deploy open /signup; the one-time setup token is in the backend container logs.",
+      "note": "Change the database password before real use. Web UI on port 1995.",
+      "categories": [
+        "business"
+      ],
+      "platform": "linux",
+      "logo": "https://cdn.jsdelivr.net/gh/Raktim94/orderrestro@master/casaos/icon.png",
+      "repository": {
+        "url": "https://github.com/Raktim94/orderrestro-app-stores",
+        "stackfile": "portainer/docker-compose.yml"
+      },
+      "env": [
+        {
+          "name": "DB_PASSWORD",
+          "label": "Database password"
+        },
+        {
+          "name": "HOST_PORT",
+          "label": "Web port",
+          "default": "1995"
+        },
+        {
+          "name": "CORS_ORIGIN",
+          "label": "Public origin (e.g. http://192.168.1.10:1995)",
+          "default": "http://localhost:1995"
+        }
+      ]
+    }
+  ]
+}

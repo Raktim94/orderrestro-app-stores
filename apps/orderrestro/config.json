@@ -1,0 +1,29 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "Nodedr OrderRestro",
+  "id": "orderrestro",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 1995,
+  "tipi_version": 1,
+  "version": "1.48.0",
+  "categories": ["utilities"],
+  "short_desc": "Offline-first restaurant POS, kitchen display, tables and reservations.",
+  "description": "Free, open-source restaurant management: point of sale, live kitchen display, table and QR ordering, reservations, inventory, customer loyalty and billing. Runs on your own hardware.",
+  "author": "Nodedr Infotech Private Limited",
+  "source": "https://github.com/Raktim94/orderrestro",
+  "website": "https://orderrestro.nodedr.com/",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Database password",
+      "min": 32,
+      "env_variable": "ORDERRESTRO_DB_PASSWORD"
+    }
+  ],
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1796800000000,
+  "updated_at": 1796800000000,
+  "min_tipi_version": "4.5.0"
+}

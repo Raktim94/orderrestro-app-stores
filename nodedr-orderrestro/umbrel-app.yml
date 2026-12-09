@@ -1,0 +1,32 @@
+manifestVersion: 1
+id: nodedr-orderrestro
+name: OrderRestro
+tagline: Offline-first restaurant POS, kitchen display, tables and reservations
+icon: https://cdn.jsdelivr.net/gh/Raktim94/orderrestro@master/casaos/icon.png
+category: finance
+version: "1.48.0"
+port: 1995
+description: >-
+  Nodedr OrderRestro is a free, open-source restaurant management system: point-of-sale ordering, a live kitchen display split by station, table and floor management with QR-code table ordering, reservations and a waitlist, inventory with automatic ingredient deduction, customer CRM with loyalty points and gift cards, and full billing with splits, tips, discounts and refunds.
+
+
+  Everything runs on your own hardware, with no subscription and no data leaving your server.
+
+
+  After installing, open the app and go to /signup. A one-time setup token is required: read it from the backend container logs or from the state/setup-token file in the app data folder. Sign-up closes once an owner exists.
+developer: Nodedr Infotech Private Limited
+website: https://orderrestro.nodedr.com/
+submitter: Raktim94
+submission: https://github.com/Raktim94/orderrestro-app-stores
+repo: https://github.com/Raktim94/orderrestro
+support: https://orderrestro.nodedr.com/contact
+gallery:
+  - https://cdn.jsdelivr.net/gh/Raktim94/orderrestro@master/casaos/screenshot-1.png
+  - https://cdn.jsdelivr.net/gh/Raktim94/orderrestro@master/casaos/screenshot-2.png
+  - https://cdn.jsdelivr.net/gh/Raktim94/orderrestro@master/casaos/screenshot-3.png
+releaseNotes: >-
+  Kitchen courses, reservation emails, reminders and deposits, weighed sales on POS and kiosk, actual-vs-theoretical stock report, USB thermal printing on Windows and delivery address on receipts. Eight additive database migrations.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

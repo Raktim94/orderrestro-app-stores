@@ -1,0 +1,45 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: nodedr-orderrestro_web_1
+      APP_PORT: 3000
+
+  db:
+    image: postgres:16-alpine
+    restart: on-failure
+    environment:
+      POSTGRES_USER: nodedr
+      POSTGRES_PASSWORD: $APP_SEED
+      POSTGRES_DB: nodedr_restaurant
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodedr -d nodedr_restaurant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.48.0
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nodedr:$APP_SEED@db:5432/nodedr_restaurant
+      JWT_EXPIRES_IN: 12h
+      PORT: "4000"
+      CORS_ORIGIN: http://$DEVICE_DOMAIN_NAME
+      COOKIE_SECURE: "false"
+      UPLOADS_DIR: /data/uploads
+    volumes:
+      - ${APP_DATA_DIR}/data/uploads:/data/uploads
+      - ${APP_DATA_DIR}/data/state:/data/state
+
+  web:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.48.0
+    restart: on-failure
+    depends_on:
+      - backend

@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nodedr
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: nodedr_restaurant
+    volumes:
+      - orderrestro_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodedr -d nodedr_restaurant"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.48.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nodedr:${DB_PASSWORD}@db:5432/nodedr_restaurant
+      JWT_EXPIRES_IN: 12h
+      PORT: "4000"
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:1995}
+      COOKIE_SECURE: "false"
+      UPLOADS_DIR: /data/uploads
+    volumes:
+      - orderrestro_uploads:/data/uploads
+      - orderrestro_state:/data/state
+
+  web:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.48.0
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HOST_PORT:-1995}:3000"
+
+volumes:
+  orderrestro_pg:
+  orderrestro_uploads:
+  orderrestro_state:
