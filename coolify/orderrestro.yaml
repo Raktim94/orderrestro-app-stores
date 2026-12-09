@@ -7,7 +7,7 @@
 
 services:
   orderrestro:
-    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-web:1.48.0'
+    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0'
     environment:
       - SERVICE_FQDN_ORDERRESTRO_3000
     depends_on:
@@ -19,7 +19,7 @@ services:
       retries: 10
 
   backend:
-    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.48.0'
+    image: 'ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0'
     environment:
       - 'DATABASE_URL=postgresql://nodedr:${SERVICE_PASSWORD_POSTGRES}@db:5432/nodedr_restaurant'
       - JWT_EXPIRES_IN=12h
