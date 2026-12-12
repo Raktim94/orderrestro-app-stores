@@ -22,7 +22,7 @@ services:
       retries: 10
 
   backend:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.50.0
     restart: on-failure
     depends_on:
       db:
@@ -39,7 +39,7 @@ services:
       - ${APP_DATA_DIR}/data/state:/data/state
 
   web:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.50.0
     restart: on-failure
     depends_on:
       - backend

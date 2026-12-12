@@ -22,7 +22,7 @@
     },
     {
       "name": "backend",
-      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.50.0",
       "environment": [
         { "key": "DATABASE_URL", "value": "postgresql://nodedr:${ORDERRESTRO_DB_PASSWORD}@orderrestro-db:5432/nodedr_restaurant" },
         { "key": "JWT_EXPIRES_IN", "value": "12h" },
@@ -41,7 +41,7 @@
     },
     {
       "name": "orderrestro",
-      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.50.0",
       "isMain": true,
       "internalPort": 3000,
       "dependsOn": ["backend"]
