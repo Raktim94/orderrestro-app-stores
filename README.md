@@ -1,6 +1,6 @@
 # OrderRestro app stores
 
-Community app-store packages for [OrderRestro](https://github.com/Raktim94/nodedr-restaurant-pos) (restaurant POS, kitchen display, tables, reservations). All packages pin version `1.50.0`.
+Community app-store packages for [OrderRestro](https://github.com/Raktim94/nodedr-restaurant-pos) (restaurant POS, kitchen display, tables, reservations). All packages pin version `1.58.2`.
 
 | Store | How to get it | Status |
 |---|---|---|

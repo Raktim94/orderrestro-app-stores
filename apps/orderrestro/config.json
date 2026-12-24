@@ -6,8 +6,8 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 1995,
-  "tipi_version": 2,
-  "version": "1.50.0",
+  "tipi_version": 3,
+  "version": "1.58.2",
   "categories": ["utilities"],
   "short_desc": "Offline-first restaurant POS, kitchen display, tables and reservations.",
   "description": "Free, open-source restaurant management: point of sale, live kitchen display, table and QR ordering, reservations, inventory, customer loyalty and billing. Runs on your own hardware.",
@@ -24,6 +24,6 @@
   ],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1796800000000,
-  "updated_at": 1796800000000,
+  "updated_at": 1798120557000,
   "min_tipi_version": "4.5.0"
 }
