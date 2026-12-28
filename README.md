@@ -1,18 +1,18 @@
 # OrderRestro app stores
 
-Community app-store packages for [OrderRestro](https://github.com/Raktim94/nodedr-restaurant-pos) (restaurant POS, kitchen display, tables, reservations). All packages pin version `1.58.2`.
+Community app-store packages for [OrderRestro](https://github.com/Raktim94/nodedr-restaurant-pos) (restaurant POS, kitchen display, tables, reservations). All packages pin version `1.58.3`.
 
 | Store | How to get it | Status |
 |---|---|---|
 | **Runtipi** | Settings > App stores > add `https://github.com/Raktim94/orderrestro-app-stores` | Community store (live) |
 | **Umbrel** | App Store > Community App Stores > add `https://github.com/Raktim94/orderrestro-app-stores` | Community store (live) |
-| **Portainer** | Settings > App Templates > URL `https://raw.githubusercontent.com/Raktim94/orderrestro-app-stores/main/portainer/templates.json` | Live; also submitted as a source to [Lissy93/portainer-templates#191](https://github.com/Lissy93/portainer-templates/pull/191) |
+| **Portainer** | Settings > App Templates > URL `https://raw.githubusercontent.com/Raktim94/orderrestro-app-stores/main/portainer/templates.json` | Live (not listed in Lissy93/portainer-templates yet) |
 | **CapRover** | Apps > One-Click Apps > Third party repositories > add `https://raktim94.github.io/one-click-apps` (source: [Raktim94/one-click-apps](https://github.com/Raktim94/one-click-apps)) | Live; not tested on a real CapRover yet. The official store needs 1k+ stars |
-| **Dokploy** | Template `orderrestro` once merged | [Dokploy/templates#1523](https://github.com/Dokploy/templates/pull/1523) open |
+| **Dokploy** | Template `orderrestro` | [Dokploy/templates#1523](https://github.com/Dokploy/templates/pull/1523) merged |
 | **Cosmos Cloud** | Template `OrderRestro` once merged | [azukaar/cosmos-servapps-official#355](https://github.com/azukaar/cosmos-servapps-official/pull/355) open; validator passes, not installed on a real Cosmos |
 | **Easypanel** | Template `orderrestro` once merged | [easypanel-io/templates#1767](https://github.com/easypanel-io/templates/pull/1767) open; build passes, not created on a real Easypanel |
 | **Coolify** | `coolify/orderrestro.yaml` is ready; Coolify only accepts new templates from projects with 1,000+ GitHub stars | Waiting for the star threshold |
-| CasaOS / ZimaOS | Official store PR (separate) | Open on IceWhaleTech/CasaOS-AppStore |
+| CasaOS / ZimaOS | Official store PR (separate) | [IceWhaleTech/CasaOS-AppStore#1242](https://github.com/IceWhaleTech/CasaOS-AppStore/pull/1242) open |
 | TrueNAS | Community train, app `orderrestro` ([truenas/apps#6857](https://github.com/truenas/apps/pull/6857)) | Merged |
 
 ## Not packaged, and why
